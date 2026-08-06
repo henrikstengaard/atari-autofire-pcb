@@ -1,0 +1,14 @@
+Ref,Value,Footprint,Description,Qty,Mouser / LCSC Example
+U1,NE555P,DIP-8,Timer IC — CMOS LMC555 preferred for lower power,1,595-NE555P
+Q1,2N3904,TO-92,NPN switching transistor,1,512-2N3904
+D1,1N4148,DO-35,Signal / clamp diode,1,512-1N4148
+RV1,10kΩ trimmer,Bourns 3296W / 3296X,Speed pot — horizontal,1,652-3296W-1-103LF
+R1,1kΩ,Axial 5mm,Timing resistor,1,—
+R2,10kΩ,Axial 5mm,Base resistor Q1,1,—
+R3,470Ω,Axial 5mm,LED current limiter,1,—
+R4,10kΩ,Axial 5mm,Pull-up on fire output,1,—
+C1,10µF 16V,Electrolytic Ø5mm h=11,Timing capacitor — polarised,1,—
+C2,100nF,Ceramic 2mm pitch,VCC bypass,1,—
+SW1,SPDT slide,SS12D00G3 (2mm pitch),Enable switch,1,CUI SS-12D00-G3
+LED1,3mm Red,Through-hole,Fire indicator (optional),1,—
+J1,9-pin SIL,2.54mm pitch,Joystick connector header,1,—

@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# KiCad backups (if you import into KiCad later)
+*.bak
+*.kicad_pcb-bak
+fp-info-cache

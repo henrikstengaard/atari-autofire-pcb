@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atari Autofire PCB — 9-Pin Joystick Mod</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&display=swap');
+
+  :root {
+    --bg: #0a0e0a;
+    --pcb-green: #1a3a1a;
+    --pcb-mid: #1e4a1e;
+    --trace: #2d8a2d;
+    --trace-glow: #4dff4d;
+    --copper: #c8860a;
+    --copper-bright: #ffb830;
+    --silk: #e8f0e8;
+    --via: #888;
+    --ic-body: #1a1a2e;
+    --resistor: #c8860a;
+    --cap: #4a90d9;
+    --led-red: #ff3333;
+    --led-green: #33ff88;
+    --accent: #4dff4d;
+    --text: #c8e8c8;
+    --dim: #6a8a6a;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #060a06;
+    color: var(--text);
+    font-family: 'Share Tech Mono', monospace;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Scanline overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.08) 2px, rgba(0,0,0,0.08) 4px);
+    pointer-events: none;
+    z-index: 1000;
+  }
+
+  header {
+    padding: 24px 32px 16px;
+    border-bottom: 1px solid #1a3a1a;
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  header h1 {
+    font-family: 'Orbitron', monospace;
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: var(--accent);
+    text-shadow: 0 0 20px rgba(77,255,77,0.4);
+    letter-spacing: 0.08em;
+  }
+
+  header .sub {
+    font-size: 0.75rem;
+    color: var(--dim);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 0;
+    min-height: calc(100vh - 72px);
+  }
+
+  /* ── PCB CANVAS AREA ── */
+  .pcb-area {
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .pcb-label {
+    font-size: 0.7rem;
+    color: var(--dim);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .pcb-wrapper {
+    position: relative;
+    display: inline-block;
+  }
+
+  svg#pcb {
+    display: block;
+    filter: drop-shadow(0 0 24px rgba(77,255,77,0.15));
+  }
+
+  /* PCB board */
+  .board { fill: #163016; stroke: #2a5a2a; stroke-width: 2; }
+  .board-edge { fill: none; stroke: #4dff4d; stroke-width: 1.5; stroke-dasharray: 6 3; opacity: 0.5; }
+
+  /* Copper traces */
+  .trace { stroke: #2a7a2a; stroke-width: 1.8; fill: none; }
+  .trace-power { stroke: var(--copper); stroke-width: 2.2; fill: none; }
+  .trace-gnd { stroke: #2a5a8a; stroke-width: 2.2; fill: none; }
+  .trace.hot { stroke: var(--trace-glow); stroke-width: 2; opacity: 0.9; }
+
+  /* Vias */
+  .via { fill: #555; stroke: var(--copper-bright); stroke-width: 1.2; }
+  .via-hole { fill: #0a0a0a; }
+
+  /* Pads */
+  .pad { fill: var(--copper); stroke: var(--copper-bright); stroke-width: 0.8; }
+  .pad-tht { fill: var(--copper); stroke: var(--copper-bright); stroke-width: 1; }
+  .pad-hole { fill: #0a0a0a; }
+
+  /* Silkscreen */
+  .silk { fill: none; stroke: var(--silk); stroke-width: 0.8; opacity: 0.85; }
+  .silk-text { fill: var(--silk); font-family: 'Share Tech Mono', monospace; font-size: 6px; opacity: 0.85; }
+  .silk-fill { fill: var(--silk); opacity: 0.85; }
+
+  /* Components */
+  .ic { fill: var(--ic-body); stroke: var(--silk); stroke-width: 0.8; }
+  .ic-pin { fill: var(--copper); }
+  .ic-dot { fill: var(--accent); }
+  .resistor-body { fill: #8B4513; stroke: var(--copper); stroke-width: 0.7; }
+  .resistor-band { stroke-width: 1.2; }
+  .cap-body { fill: #2a4a7a; stroke: #4a7ab0; stroke-width: 0.7; }
+  .cap-poly { fill: #1e3a5a; stroke: #4a7ab0; stroke-width: 0.7; }
+  .diode-body { fill: #2a2a2a; stroke: var(--copper); stroke-width: 0.7; }
+  .transistor-body { fill: #2a2a2a; stroke: var(--copper); stroke-width: 0.7; }
+  .led-body { fill: #3a1a1a; stroke: var(--copper); stroke-width: 0.7; }
+  .led-aura { opacity: 0; transition: opacity 0.3s; }
+  .crystal-body { fill: #2a2a2a; stroke: var(--copper-bright); stroke-width: 0.8; }
+  .switch-body { fill: #1a2a3a; stroke: #4a7ab0; stroke-width: 0.8; }
+  .pot-body { fill: #2a1a0a; stroke: var(--copper); stroke-width: 0.8; }
+  .connector-body { fill: #1a1a1a; stroke: var(--copper); stroke-width: 0.8; }
+
+  /* Animate */
+  @keyframes pulse-glow {
+    0%,100% { opacity: 0.7; }
+    50% { opacity: 1; filter: drop-shadow(0 0 6px var(--trace-glow)); }
+  }
+  @keyframes led-blink {
+    0%,49%,100% { opacity: 0; }
+    50%,99% { opacity: 0.85; }
+  }
+  .trace-active { animation: pulse-glow 2s ease-in-out infinite; }
+  .led-aura.on { animation: led-blink 0.25s steps(1) infinite; opacity: 1; }
+
+  /* Tooltip */
+  .tooltip {
+    position: absolute;
+    background: rgba(10,20,10,0.97);
+    border: 1px solid var(--accent);
+    border-radius: 4px;
+    padding: 8px 12px;
+    font-size: 0.72rem;
+    color: var(--text);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.15s;
+    max-width: 200px;
+    z-index: 100;
+    box-shadow: 0 0 16px rgba(77,255,77,0.2);
+  }
+  .tooltip.visible { opacity: 1; }
+  .tooltip .tip-name { font-family: 'Orbitron', monospace; font-size: 0.8rem; color: var(--accent); margin-bottom: 4px; }
+  .tooltip .tip-val { color: var(--dim); font-size: 0.68rem; }
+
+  /* Hotspot click regions */
+  .hotspot { cursor: pointer; }
+  .hotspot:hover rect, .hotspot:hover circle, .hotspot:hover ellipse { opacity: 0.15; }
+  .hotspot .hs-hit { fill: var(--accent); opacity: 0; transition: opacity 0.15s; }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    border-left: 1px solid #1a3a1a;
+    background: #060e06;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+  }
+
+  .sidebar-section {
+    padding: 20px;
+    border-bottom: 1px solid #122012;
+  }
+
+  .sidebar-section h3 {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.72rem;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  /* Simulator */
+  .sim-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .sim-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .sim-row label {
+    font-size: 0.72rem;
+    color: var(--dim);
+    letter-spacing: 0.1em;
+    flex-shrink: 0;
+  }
+
+  .toggle-btn {
+    background: #0a1a0a;
+    border: 1px solid var(--dim);
+    color: var(--dim);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.72rem;
+    padding: 5px 14px;
+    cursor: pointer;
+    letter-spacing: 0.1em;
+    transition: all 0.2s;
+    border-radius: 2px;
+  }
+  .toggle-btn.active {
+    background: #1a3a1a;
+    border-color: var(--accent);
+    color: var(--accent);
+    box-shadow: 0 0 10px rgba(77,255,77,0.2);
+  }
+
+  .speed-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 4px;
+    background: #1a3a1a;
+    outline: none;
+    border-radius: 2px;
+  }
+  .speed-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    background: var(--accent);
+    cursor: pointer;
+    border-radius: 2px;
+    box-shadow: 0 0 8px rgba(77,255,77,0.5);
+  }
+  .speed-val {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.9rem;
+    color: var(--accent);
+    text-align: right;
+    min-width: 60px;
+  }
+
+  .fire-indicator {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: #300;
+    border: 1px solid #600;
+    box-shadow: none;
+    transition: all 0.05s;
+    flex-shrink: 0;
+  }
+  .fire-indicator.on {
+    background: var(--led-red);
+    border-color: #ff6666;
+    box-shadow: 0 0 10px rgba(255,51,51,0.8);
+  }
+
+  /* BOM table */
+  .bom-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.68rem;
+  }
+  .bom-table th {
+    color: var(--accent);
+    text-align: left;
+    padding: 4px 6px;
+    border-bottom: 1px solid #1a3a1a;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+  }
+  .bom-table td {
+    padding: 5px 6px;
+    border-bottom: 1px solid #0e1e0e;
+    color: var(--text);
+    vertical-align: top;
+  }
+  .bom-table tr:hover td { background: #0e1e0e; }
+  .bom-table .ref { color: var(--accent); font-weight: bold; }
+  .bom-table .val { color: var(--copper-bright); }
+
+  /* Pinout */
+  .pinout-grid {
+    display: grid;
+    grid-template-columns: 24px 1fr 1fr;
+    gap: 3px;
+    font-size: 0.68rem;
+  }
+  .pin-num {
+    color: var(--copper-bright);
+    font-family: 'Orbitron', monospace;
+    font-size: 0.65rem;
+    text-align: center;
+    background: #1a1a0a;
+    border-radius: 2px;
+    padding: 3px 2px;
+  }
+  .pin-name { color: var(--accent); padding: 3px 6px; }
+  .pin-desc { color: var(--dim); padding: 3px 0; font-size: 0.63rem; }
+
+  /* Notes */
+  .notes { font-size: 0.68rem; color: var(--dim); line-height: 1.7; }
+  .notes span { color: var(--accent); }
+
+  /* Dimensions badge */
+  .dim-badge {
+    display: inline-block;
+    background: #0e1e0e;
+    border: 1px solid #2a5a2a;
+    border-radius: 3px;
+    padding: 4px 10px;
+    font-size: 0.72rem;
+    color: var(--accent);
+    font-family: 'Orbitron', monospace;
+    letter-spacing: 0.1em;
+  }
+
+  /* Schematic section */
+  .schematic-wrap {
+    background: #060e06;
+    border: 1px solid #1a3a1a;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-top: 20px;
+  }
+  .schematic-label {
+    padding: 8px 14px;
+    font-size: 0.65rem;
+    color: var(--dim);
+    letter-spacing: 0.2em;
+    background: #0a160a;
+    border-bottom: 1px solid #1a3a1a;
+  }
+
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { border-left: none; border-top: 1px solid #1a3a1a; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>ATARI AUTOFIRE MOD</h1>
+  <span class="sub">DB9 / DE9 Joystick PCB — Rev 1.0</span>
+</header>
+
+<div class="layout">
+
+  <!-- ── PCB AREA ── -->
+  <div class="pcb-area">
+    <div class="pcb-label">↳ PCB LAYOUT — TOP COPPER + SILKSCREEN</div>
+    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
+      <span class="dim-badge">28 × 18 mm</span>
+      <span style="font-size:0.65rem;color:var(--dim);">Click components for details</span>
+    </div>
+
+    <div class="pcb-wrapper" id="pcbWrapper">
+      <svg id="pcb" viewBox="0 0 280 180" width="560" height="360" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="2" result="blur"/>
+            <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+          </filter>
+          <pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse">
+            <circle cx="5" cy="5" r="0.3" fill="#1e4a1e" opacity="0.4"/>
+          </pattern>
+        </defs>
+
+        <!-- Board outline -->
+        <rect class="board" x="4" y="4" width="272" height="172" rx="5"/>
+        <rect x="4" y="4" width="272" height="172" rx="5" fill="url(#grid)"/>
+        <rect class="board-edge" x="6" y="6" width="268" height="168" rx="4"/>
+
+        <!-- Mounting holes -->
+        <circle cx="18" cy="18" r="5" fill="#0e1e0e" stroke="#2a5a2a" stroke-width="1"/>
+        <circle cx="18" cy="18" r="2.5" fill="#0a0a0a" stroke="#555" stroke-width="0.8"/>
+        <circle cx="262" cy="18" r="5" fill="#0e1e0e" stroke="#2a5a2a" stroke-width="1"/>
+        <circle cx="262" cy="18" r="2.5" fill="#0a0a0a" stroke="#555" stroke-width="0.8"/>
+        <circle cx="18" cy="162" r="5" fill="#0e1e0e" stroke="#2a5a2a" stroke-width="1"/>
+        <circle cx="18" cy="162" r="2.5" fill="#0a0a0a" stroke="#555" stroke-width="0.8"/>
+        <circle cx="262" cy="162" r="5" fill="#0e1e0e" stroke="#2a5a2a" stroke-width="1"/>
+        <circle cx="262" cy="162" r="2.5" fill="#0a0a0a" stroke="#555" stroke-width="0.8"/>
+
+        <!-- ─── POWER / GND TRACES ─── -->
+        <!-- VCC rail (top) -->
+        <line class="trace-power trace-active" x1="30" y1="30" x2="250" y2="30"/>
+        <!-- GND rail (bottom) -->
+        <line class="trace-gnd trace-active" x1="30" y1="150" x2="250" y2="150"/>
+
+        <!-- VCC drops -->
+        <line class="trace-power" x1="90" y1="30" x2="90" y2="48"/>
+        <line class="trace-power" x1="140" y1="30" x2="140" y2="55"/>
+        <line class="trace-power" x1="190" y1="30" x2="190" y2="48"/>
+
+        <!-- GND drops -->
+        <line class="trace-gnd" x1="90" y1="112" x2="90" y2="150"/>
+        <line class="trace-gnd" x1="140" y1="105" x2="140" y2="150"/>
+        <line class="trace-gnd" x1="190" y1="112" x2="190" y2="150"/>
+        <line class="trace-gnd" x1="230" y1="90" x2="230" y2="150"/>
+
+        <!-- Signal traces -->
+        <!-- Fire button IN (pin 6 connector → IC pin 2) -->
+        <polyline class="trace" points="50,100 50,80 80,80 80,72"/>
+        <!-- IC output → transistor base -->
+        <polyline class="trace" points="104,72 120,72 120,85"/>
+        <!-- Transistor collector → fire out to DB9 pin 6 out -->
+        <polyline class="trace" points="120,105 120,120 55,120 55,140"/>
+        <!-- Speed pot wiper → IC pin 6 -->
+        <polyline class="trace" points="175,90 165,90 165,75 104,75"/>
+        <!-- Timing cap → IC pins 6&2 -->
+        <polyline class="trace" points="190,78 190,72 160,72 160,75"/>
+        <!-- Bypass cap on VCC -->
+        <line class="trace-power" x1="140" y1="55" x2="155" y2="55"/>
+        <!-- R_pull to VCC -->
+        <polyline class="trace" points="230,48 230,60"/>
+        <polyline class="trace" points="230,75 230,90 200,90"/>
+        <!-- LED anode trace -->
+        <polyline class="trace" points="200,90 200,82 210,82 210,65 225,65"/>
+        <!-- LED cathode to GND via R -->
+        <polyline class="trace" points="245,65 255,65 255,150"/>
+
+        <!-- DB9 connector to board traces -->
+        <line class="trace" x1="30" y1="90" x2="50" y2="90"/>
+        <line class="trace" x1="30" y1="100" x2="50" y2="100"/>
+        <line class="trace-power" x1="30" y1="30" x2="30" y2="35"/>
+        <line class="trace-gnd" x1="30" y1="145" x2="30" y2="150"/>
+        <line class="trace" x1="30" y1="120" x2="55" y2="120"/>
+
+        <!-- Enable switch trace -->
+        <polyline class="trace" points="50,80 50,60 70,60"/>
+        <polyline class="trace" points="86,60 96,60 96,68"/>
+
+        <!-- ─── DB9 CONNECTOR (left edge) ─── -->
+        <g class="hotspot" id="hs-conn" data-name="J1 — DB9 Header" data-val="2×5 pin header, 2.54mm pitch | Maps to DE-9 female socket">
+          <rect class="connector-body" x="10" y="60" width="22" height="80" rx="2"/>
+          <!-- pins -->
+          <g fill="#c8860a">
+            <rect x="8" y="66" width="4" height="3" rx="0.5"/>
+            <rect x="8" y="75" width="4" height="3" rx="0.5"/>
+            <rect x="8" y="84" width="4" height="3" rx="0.5"/>
+            <rect x="8" y="93" width="4" height="3" rx="0.5"/>
+            <rect x="8" y="102" width="4" height="3" rx="0.5"/>
+            <rect x="8" y="111" width="4" height="3" rx="0.5"/>
+            <rect x="8" y="120" width="4" height="3" rx="0.5"/>
+            <rect x="8" y="129" width="4" height="3" rx="0.5"/>
+            <rect x="8" y="138" width="4" height="3" rx="0.5"/>
+          </g>
+          <text class="silk-text" x="14" y="58" text-anchor="middle">J1</text>
+          <!-- invisible hit area -->
+          <rect class="hs-hit" x="8" y="58" width="26" height="86" rx="2"/>
+        </g>
+        <text class="silk-text" x="21" y="67.5" text-anchor="middle" font-size="4">UP</text>
+        <text class="silk-text" x="21" y="76.5" text-anchor="middle" font-size="4">DN</text>
+        <text class="silk-text" x="21" y="85.5" text-anchor="middle" font-size="4">LT</text>
+        <text class="silk-text" x="21" y="94.5" text-anchor="middle" font-size="4">RT</text>
+        <text class="silk-text" x="21" y="103.5" text-anchor="middle" font-size="4">F1</text>
+        <text class="silk-text" x="21" y="112.5" text-anchor="middle" font-size="4">+5</text>
+        <text class="silk-text" x="21" y="121.5" text-anchor="middle" font-size="4">F2</text>
+        <text class="silk-text" x="21" y="130.5" text-anchor="middle" font-size="4">GND</text>
+        <text class="silk-text" x="21" y="139.5" text-anchor="middle" font-size="4">OUT</text>
+
+        <!-- ─── 555 TIMER IC ─── -->
+        <g class="hotspot" id="hs-ic" data-name="U1 — NE555 / LMC555" data-val="CMOS 555 timer in astable mode | Freq = 1.44 / ((R1+2×R2)×C1) | ~4–30 Hz range">
+          <rect class="ic" x="80" y="60" width="28" height="52" rx="1.5"/>
+          <!-- pin markers -->
+          <g fill="#c8860a">
+            <rect x="78" y="64" width="3" height="2.5"/>
+            <rect x="78" y="70" width="3" height="2.5"/>
+            <rect x="78" y="76" width="3" height="2.5"/>
+            <rect x="78" y="82" width="3" height="2.5"/>
+            <rect x="107" y="64" width="3" height="2.5"/>
+            <rect x="107" y="70" width="3" height="2.5"/>
+            <rect x="107" y="76" width="3" height="2.5"/>
+            <rect x="107" y="82" width="3" height="2.5"/>
+          </g>
+          <circle class="ic-dot" cx="83" cy="63" r="1.5"/>
+          <text class="silk-text" x="94" y="87" text-anchor="middle">NE555</text>
+          <text class="silk-text" x="94" y="94" text-anchor="middle">U1</text>
+          <rect class="hs-hit" x="78" y="58" width="34" height="56" rx="2"/>
+        </g>
+        <!-- pin labels -->
+        <text class="silk-text" x="77" y="65.5" text-anchor="end" font-size="4">GND</text>
+        <text class="silk-text" x="77" y="71.5" text-anchor="end" font-size="4">TRG</text>
+        <text class="silk-text" x="77" y="77.5" text-anchor="end" font-size="4">OUT</text>
+        <text class="silk-text" x="77" y="83.5" text-anchor="end" font-size="4">RST</text>
+        <text class="silk-text" x="111" y="65.5" font-size="4">VCC</text>
+        <text class="silk-text" x="111" y="71.5" font-size="4">CV</text>
+        <text class="silk-text" x="111" y="77.5" font-size="4">THR</text>
+        <text class="silk-text" x="111" y="83.5" font-size="4">DIS</text>
+
+        <!-- ─── SW1 Enable Switch ─── -->
+        <g class="hotspot" id="hs-sw" data-name="SW1 — Enable Switch" data-val="SPDT slide or toggle switch | Connects 555 RST pin to VCC (on) or GND (off) | Disables timer cleanly">
+          <rect class="switch-body" x="68" y="54" width="20" height="10" rx="2"/>
+          <!-- switch graphic -->
+          <rect x="70" y="56" width="6" height="6" rx="1" fill="#4a7ab0"/>
+          <rect x="78" y="57.5" width="8" height="3" rx="1" fill="#6a8aaa"/>
+          <text class="silk-text" x="78" y="52" text-anchor="middle">SW1</text>
+          <rect class="hs-hit" x="66" y="50" width="24" height="16" rx="2"/>
+        </g>
+
+        <!-- ─── Speed POT ─── -->
+        <g class="hotspot" id="hs-pot" data-name="RV1 — Speed Pot (10 kΩ)" data-val="10 kΩ trimmer or panel pot | Controls R_timing to set frequency | ~4 Hz (slow) to 30 Hz (fast) | Adjust for comfortable autofire">
+          <rect class="pot-body" x="160" y="78" width="22" height="22" rx="2"/>
+          <circle cx="171" cy="89" r="7" fill="#3a2a1a" stroke="#c8860a" stroke-width="0.8"/>
+          <circle cx="171" cy="89" r="4" fill="#2a1a0a"/>
+          <!-- wiper indicator -->
+          <line x1="171" y1="85" x2="171" y2="89" stroke="var(--copper-bright)" stroke-width="1"/>
+          <!-- 3 leads -->
+          <line x1="163" y1="100" x2="163" y2="105" stroke="var(--copper)" stroke-width="1.2"/>
+          <line x1="171" y1="100" x2="171" y2="105" stroke="var(--copper)" stroke-width="1.2"/>
+          <line x1="179" y1="100" x2="179" y2="105" stroke="var(--copper)" stroke-width="1.2"/>
+          <text class="silk-text" x="171" y="76" text-anchor="middle">RV1</text>
+          <rect class="hs-hit" x="158" y="74" width="28" height="34" rx="2"/>
+        </g>
+
+        <!-- ─── Timing resistor R1 ─── -->
+        <g class="hotspot" id="hs-r1" data-name="R1 — Timing Resistor" data-val="1 kΩ — sets minimum discharge time | Prevents 555 output from staying low | Part of astable RC network">
+          <rect class="resistor-body" x="130" y="55" width="20" height="8" rx="2"/>
+          <line class="resistor-band" x1="134" y1="55" x2="134" y2="63" stroke="#f0a000"/>
+          <line class="resistor-band" x1="137" y1="55" x2="137" y2="63" stroke="#f0a000"/>
+          <line class="resistor-band" x1="141" y1="55" x2="141" y2="63" stroke="#2a2a8a"/>
+          <line class="resistor-band" x1="146" y1="55" x2="146" y2="63" stroke="#c8a000"/>
+          <line x1="128" y1="59" x2="130" y2="59" stroke="var(--copper)" stroke-width="1.2"/>
+          <line x1="150" y1="59" x2="152" y2="59" stroke="var(--copper)" stroke-width="1.2"/>
+          <text class="silk-text" x="140" y="52" text-anchor="middle">R1</text>
+          <text class="silk-text" x="140" y="69" text-anchor="middle">1K</text>
+          <rect class="hs-hit" x="126" y="50" width="28" height="22" rx="2"/>
+        </g>
+
+        <!-- ─── Timing capacitor C1 ─── -->
+        <g class="hotspot" id="hs-c1" data-name="C1 — Timing Capacitor" data-val="10 µF electrolytic (or 4.7 µF for faster range) | Polarised — observe +/- markings | Sets the RC time constant with R1+RV1">
+          <rect class="cap-body" x="183" y="65" width="12" height="16" rx="1"/>
+          <rect x="185" y="63" width="4" height="3" rx="0.5" fill="var(--copper)"/>
+          <rect x="185" y="81" width="4" height="3" rx="0.5" fill="var(--copper)"/>
+          <text class="silk-text" x="189" y="61" text-anchor="middle">C1</text>
+          <text class="silk-text" x="189" y="87" text-anchor="middle">10µ</text>
+          <text class="silk-fill" x="186" y="73" font-size="5">+</text>
+          <rect class="hs-hit" x="181" y="59" width="18" height="32" rx="2"/>
+        </g>
+
+        <!-- ─── Bypass cap C2 ─── -->
+        <g class="hotspot" id="hs-c2" data-name="C2 — Bypass Capacitor" data-val="100 nF ceramic (decoupling) | Placed close to VCC/GND pins of U1 | Suppresses switching noise on power rail">
+          <rect class="cap-poly" x="148" y="50" width="10" height="12" rx="1"/>
+          <rect x="150" y="48" width="3" height="3" rx="0.5" fill="var(--copper)"/>
+          <rect x="150" y="62" width="3" height="3" rx="0.5" fill="var(--copper)"/>
+          <text class="silk-text" x="153" y="46" text-anchor="middle">C2</text>
+          <text class="silk-text" x="153" y="69" text-anchor="middle">100n</text>
+          <rect class="hs-hit" x="146" y="44" width="16" height="28" rx="2"/>
+        </g>
+
+        <!-- ─── NPN Transistor Q1 ─── -->
+        <g class="hotspot" id="hs-q1" data-name="Q1 — 2N3904 NPN" data-val="NPN switching transistor | Base via R3 from 555 OUT | Collector switches fire button line to GND | Emitter to GND | Can handle 200 mA easily">
+          <circle class="transistor-body" cx="120" cy="95" r="10"/>
+          <line x1="120" y1="85" x2="120" y2="87" stroke="var(--copper)" stroke-width="1.5"/>
+          <line x1="110" y1="95" x2="112" y2="95" stroke="var(--copper)" stroke-width="1.5"/>
+          <line x1="120" y1="103" x2="120" y2="105" stroke="var(--copper)" stroke-width="1.5"/>
+          <line x1="114" y1="91" x2="118" y2="95" stroke="var(--copper-bright)" stroke-width="1"/>
+          <line x1="118" y1="95" x2="114" y2="99" stroke="var(--copper-bright)" stroke-width="1"/>
+          <!-- arrow -->
+          <polygon points="114,99 117,99 117,102" fill="var(--copper-bright)" opacity="0.8"/>
+          <text class="silk-text" x="133" y="93" text-anchor="start">Q1</text>
+          <text class="silk-text" x="133" y="99" text-anchor="start">3904</text>
+          <rect class="hs-hit" x="108" y="83" width="28" height="26" rx="2"/>
+        </g>
+
+        <!-- ─── R2 Base resistor ─── -->
+        <g class="hotspot" id="hs-r2" data-name="R2 — Base Resistor" data-val="10 kΩ — limits base current to Q1 | Prevents 555 output overload | Standard value for logic-level drive">
+          <rect class="resistor-body" x="110" y="106" width="18" height="7" rx="2" transform="rotate(90,119,109.5)"/>
+          <text class="silk-text" x="126" y="109" text-anchor="start">R2 10K</text>
+          <rect class="hs-hit" x="113" y="100" width="14" height="20" rx="2"/>
+        </g>
+
+        <!-- ─── D1 Flyback diode ─── -->
+        <g class="hotspot" id="hs-d1" data-name="D1 — 1N4148 Signal Diode" data-val="Clamp diode on fire output line | Protects Q1 collector from inductive spikes | Also prevents back-feed into joystick line">
+          <rect class="diode-body" x="46" y="115" width="16" height="7" rx="1"/>
+          <polygon points="50,116 50,121 54,118.5" fill="var(--copper-bright)" opacity="0.9"/>
+          <line x1="54" y1="116" x2="54" y2="122" stroke="var(--copper-bright)" stroke-width="0.8"/>
+          <line x1="44" y1="118.5" x2="46" y2="118.5" stroke="var(--copper)" stroke-width="1.2"/>
+          <line x1="62" y1="118.5" x2="64" y2="118.5" stroke="var(--copper)" stroke-width="1.2"/>
+          <text class="silk-text" x="54" y="112" text-anchor="middle">D1</text>
+          <rect class="hs-hit" x="43" y="109" width="22" height="16" rx="2"/>
+        </g>
+
+        <!-- ─── LED ─── -->
+        <g class="hotspot" id="hs-led" data-name="LED1 — Status LED" data-val="3mm red LED — fire indicator | Driven from Q1 collector via R4 | Blinks at autofire rate | Optional — omit if space is tight">
+          <!-- glow aura -->
+          <circle class="led-aura" id="ledAura" cx="235" cy="65" r="12" fill="var(--led-red)" filter="url(#glow)"/>
+          <ellipse class="led-body" cx="235" cy="65" rx="7" ry="7"/>
+          <ellipse cx="235" cy="65" rx="4" ry="4" fill="#cc0000"/>
+          <circle cx="232" cy="62" r="1.2" fill="#ff6666" opacity="0.7"/>
+          <line x1="235" y1="58" x2="235" y2="55" stroke="var(--copper)" stroke-width="1.2"/>
+          <line x1="235" y1="72" x2="235" y2="75" stroke="var(--copper)" stroke-width="1.2"/>
+          <text class="silk-text" x="235" y="52" text-anchor="middle">LED1</text>
+          <rect class="hs-hit" x="226" y="50" width="18" height="28" rx="2"/>
+        </g>
+
+        <!-- ─── R3 LED resistor ─── -->
+        <g class="hotspot" id="hs-r3" data-name="R3 — LED Current Resistor" data-val="470 Ω — sets LED brightness | For 5V supply: (5-2)/0.006 ≈ 500Ω | 470Ω gives ~6 mA, good visibility">
+          <rect class="resistor-body" x="245" y="61" width="16" height="7" rx="2" transform="rotate(90,253,64.5)"/>
+          <text class="silk-text" x="259" y="66" text-anchor="start">R3</text>
+          <text class="silk-text" x="259" y="72" text-anchor="start">470R</text>
+          <rect class="hs-hit" x="247" y="57" width="14" height="18" rx="2"/>
+        </g>
+
+        <!-- ─── R4 pull-up ─── -->
+        <g class="hotspot" id="hs-r4" data-name="R4 — Pull-up Resistor" data-val="10 kΩ pull-up on fire output line | Ensures line is HIGH when Q1 is off | Prevents floating input on host computer">
+          <rect class="resistor-body" x="223" y="58" width="16" height="7" rx="2" transform="rotate(90,231,61.5)"/>
+          <text class="silk-text" x="220" y="57" text-anchor="middle">R4</text>
+          <text class="silk-text" x="220" y="63" text-anchor="middle">10K</text>
+          <rect class="hs-hit" x="218" y="52" width="14" height="20" rx="2"/>
+        </g>
+
+        <!-- ─── Vias ─── -->
+        <g>
+          <circle class="via" cx="50" cy="80" r="3.5"/>
+          <circle class="via-hole" cx="50" cy="80" r="1.8"/>
+          <circle class="via" cx="120" cy="80" r="3.5"/>
+          <circle class="via-hole" cx="120" cy="80" r="1.8"/>
+          <circle class="via" cx="190" cy="48" r="3.5"/>
+          <circle class="via-hole" cx="190" cy="48" r="1.8"/>
+        </g>
+
+        <!-- Silkscreen corner text -->
+        <text class="silk-text" x="8" y="178" font-size="5" opacity="0.5">ATARI AUTOFIRE v1.0 — 28×18mm — 2L FR4</text>
+        <text class="silk-text" x="272" y="178" font-size="5" opacity="0.5" text-anchor="end">© OPEN HARDWARE</text>
+
+        <!-- Courtyard -->
+        <rect x="30" y="44" width="240" height="115" rx="3" fill="none" stroke="#4dff4d" stroke-width="0.4" stroke-dasharray="3 2" opacity="0.15"/>
+
+      </svg>
+      <div class="tooltip" id="tooltip">
+        <div class="tip-name" id="tipName"></div>
+        <div class="tip-val" id="tipVal"></div>
+      </div>
+    </div>
+
+    <!-- Schematic (simplified) -->
+    <div class="schematic-wrap">
+      <div class="schematic-label">↳ SCHEMATIC — ASTABLE 555 AUTOFIRE CIRCUIT</div>
+      <svg viewBox="0 0 560 130" width="560" height="130" style="display:block;padding:12px">
+        <defs>
+          <marker id="arr" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+            <path d="M0,0 L6,3 L0,6 Z" fill="#2d8a2d"/>
+          </marker>
+        </defs>
+        <style>
+          .s { stroke:#2d8a2d; stroke-width:1.2; fill:none; }
+          .sp { stroke:#c8860a; stroke-width:1.5; fill:none; }
+          .sg { stroke:#2a5a8a; stroke-width:1.5; fill:none; }
+          .sl { fill:#4dff4d; font-family:'Share Tech Mono',monospace; font-size:8px; }
+          .sl2 { fill:#888; font-family:'Share Tech Mono',monospace; font-size:7px; }
+          .sb { fill:#1a1a2e; stroke:#c8e8c8; stroke-width:0.8; }
+          .sd { fill:#c8860a; }
+        </style>
+
+        <!-- VCC rail -->
+        <line class="sp" x1="10" y1="15" x2="550" y2="15"/>
+        <text class="sl" x="4" y="18">+5V</text>
+        <!-- GND rail -->
+        <line class="sg" x1="10" y1="115" x2="550" y2="115"/>
+        <text class="sl2" x="4" y="118">GND</text>
+
+        <!-- SW1 -->
+        <line class="s" x1="60" y1="15" x2="60" y2="28"/>
+        <rect x="52" y="28" width="16" height="10" rx="2" class="sb" fill="#1a2a3a"/>
+        <text class="sl" x="60" y="36" text-anchor="middle" font-size="7">SW1</text>
+        <line class="s" x1="60" y1="38" x2="60" y2="50"/>
+        <text class="sl2" x="66" y="46">RST</text>
+
+        <!-- 555 IC box -->
+        <rect class="sb" x="90" y="40" width="70" height="60" rx="2"/>
+        <text class="sl" x="125" y="68" text-anchor="middle" font-size="8">NE555</text>
+        <text class="sl2" x="125" y="78" text-anchor="middle">ASTABLE</text>
+
+        <!-- 555 pins -->
+        <line class="s" x1="90" y1="50" x2="82" y2="50"/><text class="sl2" x="80" y="53" text-anchor="end">VCC</text>
+        <line class="sp" x1="82" y1="50" x2="82" y2="15"/>
+        <line class="s" x1="90" y1="60" x2="82" y2="60"/><text class="sl2" x="80" y="63" text-anchor="end">RST</text>
+        <line class="s" x1="82" y1="60" x2="60" y2="60" marker-end="url(#arr)"/>
+        <line class="s" x1="90" y1="70" x2="80" y2="70"/><text class="sl2" x="78" y="73" text-anchor="end">DIS</text>
+        <line class="s" x1="90" y1="80" x2="80" y2="80"/><text class="sl2" x="78" y="83" text-anchor="end">THR</text>
+        <line class="s" x1="90" y1="90" x2="82" y2="90"/><text class="sl2" x="80" y="93" text-anchor="end">TRG</text>
+        <line class="s" x1="90" y1="100" x2="82" y2="100"/><text class="sl2" x="80" y="103" text-anchor="end">GND</text>
+        <line class="sg" x1="82" y1="100" x2="82" y2="115"/>
+
+        <!-- R1 on DIS line -->
+        <line class="s" x1="80" y1="70" x2="50" y2="70"/>
+        <rect x="44" y="66" width="6" height="8" rx="1" fill="#8B4513" stroke="#c8860a" stroke-width="0.6"/>
+        <text class="sl2" x="47" y="64" text-anchor="middle">R1</text>
+        <text class="sl2" x="47" y="84" text-anchor="middle">1K</text>
+        <line class="s" x1="44" y1="70" x2="30" y2="70"/>
+        <line class="sp" x1="30" y1="70" x2="30" y2="15"/>
+
+        <!-- RV1 between DIS and THR -->
+        <line class="s" x1="80" y1="73" x2="72" y2="73"/>
+        <line class="s" x1="72" y1="73" x2="72" y2="77"/>
+        <rect x="68" y="77" width="8" height="6" rx="1" fill="#2a1a0a" stroke="#c8860a" stroke-width="0.6"/>
+        <text class="sl2" x="72" y="75" text-anchor="middle">RV1</text>
+        <text class="sl2" x="72" y="90" text-anchor="middle">10K</text>
+        <line class="s" x1="72" y1="83" x2="72" y2="87"/>
+        <line class="s" x1="72" y1="87" x2="80" y2="87"/>
+        <line class="s" x1="80" y1="80" x2="76" y2="80"/>
+        <line class="s" x1="76" y1="80" x2="76" y2="87"/>
+
+        <!-- C1 on THR/TRG -->
+        <line class="s" x1="80" y1="80" x2="80" y2="95"/>
+        <line class="s" x1="75" y1="95" x2="85" y2="95"/>
+        <line class="s" x1="75" y1="98" x2="85" y2="98"/>
+        <line class="s" x1="80" y1="98" x2="80" y2="115"/>
+        <text class="sl2" x="88" y="97">C1 10µ</text>
+
+        <!-- 555 OUT -->
+        <line class="s" x1="160" y1="60" x2="170" y2="60"/><text class="sl2" x="162" y="57">OUT</text>
+
+        <!-- R2 base resistor -->
+        <line class="s" x1="170" y1="60" x2="192" y2="60"/>
+        <rect x="192" y="56" width="8" height="8" rx="1" fill="#8B4513" stroke="#c8860a" stroke-width="0.6"/>
+        <text class="sl2" x="196" y="54" text-anchor="middle">R2</text>
+        <text class="sl2" x="196" y="70" text-anchor="middle">10K</text>
+        <line class="s" x1="200" y1="60" x2="215" y2="60"/>
+
+        <!-- Q1 transistor -->
+        <line class="s" x1="215" y1="60" x2="222" y2="60"/>
+        <line class="s" x1="222" y1="55" x2="222" y2="65"/>
+        <line class="s" x1="222" y1="58" x2="230" y2="52"/>
+        <line class="s" x1="222" y1="62" x2="230" y2="68"/>
+        <polygon points="228,50 231,54 225,53" class="sd"/>
+        <line class="s" x1="230" y1="52" x2="230" y2="45"/>
+        <line class="s" x1="230" y1="68" x2="230" y2="75"/>
+        <line class="sg" x1="230" y1="75" x2="230" y2="115"/>
+        <text class="sl2" x="236" y="62">Q1</text>
+        <text class="sl2" x="236" y="70">2N3904</text>
+
+        <!-- R4 pullup on collector -->
+        <line class="s" x1="230" y1="45" x2="230" y2="38"/>
+        <rect x="226" y="30" width="8" height="8" rx="1" fill="#8B4513" stroke="#c8860a" stroke-width="0.6"/>
+        <text class="sl2" x="236" y="37">R4 10K</text>
+        <line class="sp" x1="230" y1="30" x2="230" y2="15"/>
+
+        <!-- D1 on collector -->
+        <line class="s" x1="230" y1="45" x2="270" y2="45"/>
+        <rect x="270" y="41" width="12" height="8" rx="1" fill="#2a2a2a" stroke="#c8860a" stroke-width="0.6"/>
+        <polygon points="272,42 272,48 276,45" fill="var(--copper-bright)" opacity="0.9"/>
+        <line x1="276" y1="42" x2="276" y2="48" stroke="var(--copper-bright)" stroke-width="0.7"/>
+        <text class="sl2" x="276" y="39" text-anchor="middle">D1</text>
+        <line class="s" x1="282" y1="45" x2="310" y2="45"/>
+        <text class="sl" x="314" y="48">FIRE OUT→</text>
+
+        <!-- LED branch -->
+        <line class="s" x1="270" y1="45" x2="270" y2="30"/>
+        <ellipse cx="270" cy="25" rx="5" ry="5" fill="#3a1a1a" stroke="#c8860a" stroke-width="0.6"/>
+        <ellipse cx="270" cy="25" rx="2.5" ry="2.5" fill="#cc0000"/>
+        <text class="sl2" x="278" y="27">LED1</text>
+        <line class="s" x1="270" y1="20" x2="270" y2="15"/>
+        <rect x="266" y="13" width="8" height="3" rx="0.5" fill="#8B4513" stroke="#c8860a" stroke-width="0.5"/>
+        <text class="sl2" x="278" y="16">R3 470R</text>
+        <line class="sp" x1="270" y1="13" x2="270" y2="15"/>
+
+        <!-- C2 bypass -->
+        <line class="sp" x1="370" y1="15" x2="370" y2="22"/>
+        <line x1="365" y1="22" x2="375" y2="22" stroke="#4a7ab0" stroke-width="1.2"/>
+        <line x1="365" y1="25" x2="375" y2="25" stroke="#4a7ab0" stroke-width="1.2"/>
+        <line class="sg" x1="370" y1="25" x2="370" y2="115"/>
+        <text class="sl2" x="378" y="24">C2 100n</text>
+
+        <!-- Joystick fire in line -->
+        <text class="sl2" x="400" y="48">←FIRE IN (pin6)</text>
+        <line class="s" x1="450" y1="45" x2="460" y2="45"/>
+        <line class="s" x1="460" y1="45" x2="460" y2="80"/>
+        <line class="sg" x1="460" y1="80" x2="460" y2="115"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- ── SIDEBAR ── -->
+  <div class="sidebar">
+
+    <!-- Simulator -->
+    <div class="sidebar-section">
+      <h3>Live Simulator</h3>
+      <div class="sim-controls">
+        <div class="sim-row">
+          <label>AUTOFIRE</label>
+          <button class="toggle-btn" id="afBtn" onclick="toggleAutofire()">OFF</button>
+          <div class="fire-indicator" id="fireInd"></div>
+        </div>
+        <div>
+          <div class="sim-row" style="margin-bottom:6px">
+            <label>SPEED</label>
+            <span class="speed-val" id="speedVal">10 Hz</span>
+          </div>
+          <input type="range" class="speed-slider" id="speedSlider" min="4" max="30" value="10" oninput="updateSpeed(this.value)">
+          <div style="display:flex;justify-content:space-between;font-size:0.6rem;color:var(--dim);margin-top:3px">
+            <span>4 Hz — slow</span><span>30 Hz — max</span>
+          </div>
+        </div>
+        <div class="sim-row" style="margin-top:4px">
+          <label>DUTY CYCLE</label>
+          <span style="font-size:0.72rem;color:var(--copper-bright)" id="dutyVal">~50%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOM -->
+    <div class="sidebar-section">
+      <h3>Bill of Materials</h3>
+      <table class="bom-table">
+        <tr><th>Ref</th><th>Value</th><th>Part</th></tr>
+        <tr><td class="ref">U1</td><td class="val">NE555 / LMC555</td><td>DIP-8 or SOT-23-5</td></tr>
+        <tr><td class="ref">Q1</td><td class="val">2N3904</td><td>NPN TO-92</td></tr>
+        <tr><td class="ref">D1</td><td class="val">1N4148</td><td>Signal diode DO-35</td></tr>
+        <tr><td class="ref">RV1</td><td class="val">10 kΩ</td><td>Trimmer / mini pot</td></tr>
+        <tr><td class="ref">R1</td><td class="val">1 kΩ</td><td>¼W resistor</td></tr>
+        <tr><td class="ref">R2</td><td class="val">10 kΩ</td><td>¼W resistor</td></tr>
+        <tr><td class="ref">R3</td><td class="val">470 Ω</td><td>¼W resistor</td></tr>
+        <tr><td class="ref">R4</td><td class="val">10 kΩ</td><td>¼W resistor</td></tr>
+        <tr><td class="ref">C1</td><td class="val">10 µF</td><td>Electrolytic, 16V</td></tr>
+        <tr><td class="ref">C2</td><td class="val">100 nF</td><td>Ceramic 0805</td></tr>
+        <tr><td class="ref">SW1</td><td class="val">SPDT</td><td>Slide switch</td></tr>
+        <tr><td class="ref">LED1</td><td class="val">3 mm red</td><td>Optional indicator</td></tr>
+        <tr><td class="ref">J1</td><td class="val">9-pin header</td><td>2×5 + 1, 2.54 mm</td></tr>
+      </table>
+    </div>
+
+    <!-- DB9 Pinout -->
+    <div class="sidebar-section">
+      <h3>DB9 Pinout (Atari)</h3>
+      <div class="pinout-grid">
+        <span class="pin-num">1</span><span class="pin-name">UP</span><span class="pin-desc">Joystick up</span>
+        <span class="pin-num">2</span><span class="pin-name">DOWN</span><span class="pin-desc">Joystick down</span>
+        <span class="pin-num">3</span><span class="pin-name">LEFT</span><span class="pin-desc">Joystick left</span>
+        <span class="pin-num">4</span><span class="pin-name">RIGHT</span><span class="pin-desc">Joystick right</span>
+        <span class="pin-num">5</span><span class="pin-name">+5V</span><span class="pin-desc">Power from host</span>
+        <span class="pin-num">6</span><span class="pin-name">FIRE1</span><span class="pin-desc">Button → mod input</span>
+        <span class="pin-num">7</span><span class="pin-name">+5V</span><span class="pin-desc">Power (alt)</span>
+        <span class="pin-num">8</span><span class="pin-name">GND</span><span class="pin-desc">Ground reference</span>
+        <span class="pin-num">9</span><span class="pin-name">FIRE2</span><span class="pin-desc">Mod output to host</span>
+      </div>
+    </div>
+
+    <!-- Notes -->
+    <div class="sidebar-section">
+      <h3>Build Notes</h3>
+      <div class="notes">
+        <p>The <span>NE555</span> (or lower-power <span>LMC555</span> CMOS version) runs in astable mode. Frequency is set by R1, RV1 and C1.</p>
+        <br>
+        <p><span>SW1</span> ties the RST pin (pin 4) either to VCC (run) or GND (halt). This cleanly disables the oscillator without affecting other joystick lines.</p>
+        <br>
+        <p><span>Q1</span> acts as an open-collector switch — it pulls the fire output line LOW when active, mimicking a real button press. Pin 6 from the joystick passes through the PCB; when autofire is off, the original button press is passed directly.</p>
+        <br>
+        <p>Power is taken from <span>DB9 pin 5 or 7</span> (+5V) and <span>pin 8</span> (GND), supplied by the Atari computer. No battery needed.</p>
+        <br>
+        <p>Board size: <span>28 × 18 mm</span> — fits inside most Atari CX-40 joystick shells above the PCB tray.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  // ── Tooltip ──
+  const tooltip = document.getElementById('tooltip');
+  const tipName = document.getElementById('tipName');
+  const tipVal  = document.getElementById('tipVal');
+  const wrapper = document.getElementById('pcbWrapper');
+
+  document.querySelectorAll('.hotspot').forEach(el => {
+    el.addEventListener('mouseenter', e => {
+      tipName.textContent = el.dataset.name || '';
+      tipVal.textContent  = el.dataset.val  || '';
+      tooltip.classList.add('visible');
+    });
+    el.addEventListener('mouseleave', () => tooltip.classList.remove('visible'));
+    el.addEventListener('mousemove', e => {
+      const r = wrapper.getBoundingClientRect();
+      let x = e.clientX - r.left + 12;
+      let y = e.clientY - r.top  - 10;
+      if (x + 210 > r.width) x = e.clientX - r.left - 220;
+      tooltip.style.left = x + 'px';
+      tooltip.style.top  = y + 'px';
+    });
+  });
+
+  // ── Simulator ──
+  let afOn = false;
+  let afHz = 10;
+  let afTimer = null;
+  let fireState = false;
+
+  const afBtn   = document.getElementById('afBtn');
+  const fireInd = document.getElementById('fireInd');
+  const ledAura = document.getElementById('ledAura');
+  const speedVal = document.getElementById('speedVal');
+  const dutyVal  = document.getElementById('dutyVal');
+
+  function toggleAutofire() {
+    afOn = !afOn;
+    afBtn.textContent = afOn ? 'ON' : 'OFF';
+    afBtn.classList.toggle('active', afOn);
+    if (afOn) startAF(); else stopAF();
+  }
+
+  function startAF() {
+    stopAF();
+    const halfPeriod = 1000 / (afHz * 2);
+    afTimer = setInterval(() => {
+      fireState = !fireState;
+      fireInd.classList.toggle('on', fireState);
+      if (fireState) ledAura.classList.add('on');
+      else ledAura.classList.remove('on');
+    }, halfPeriod);
+  }
+
+  function stopAF() {
+    clearInterval(afTimer);
+    fireState = false;
+    fireInd.classList.remove('on');
+    ledAura.classList.remove('on');
+  }
+
+  function updateSpeed(v) {
+    afHz = parseInt(v);
+    speedVal.textContent = afHz + ' Hz';
+    // Duty ~50% for standard 555 astable (when R1 << RV1)
+    dutyVal.textContent = '~50%';
+    if (afOn) startAF();
+  }
+
+  // Trigger LED blink CSS from JS rate
+  // (already handled by interval above)
+</script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 420" width="700" height="420">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0a0e0a"/>
+      <stop offset="100%" stop-color="#060a06"/>
+    </linearGradient>
+    <radialGradient id="joy" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#444"/>
+      <stop offset="100%" stop-color="#222"/>
+    </radialGradient>
+    <radialGradient id="glowR" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff4444" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#ff4444" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowG" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#44ff44" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#44ff44" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur4"><feGaussianBlur stdDeviation="4"/></filter>
+    <filter id="blur2"><feGaussianBlur stdDeviation="2"/></filter>
+  </defs>
+  <rect width="700" height="420" fill="url(#bg)"/>
+  <text x="350" y="36" text-anchor="middle" fill="#4dff4d" font-family="monospace" font-size="20" font-weight="bold" letter-spacing="4">ATARI CX-40 AUTOFIRE MOD</text>
+  <text x="350" y="56" text-anchor="middle" fill="#6a8a6a" font-family="monospace" font-size="11" letter-spacing="2">NE555 ASTABLE OSCILLATOR · 4–30 Hz · INTERNAL FIT · 28×18 mm</text>
+  <line x1="80" y1="66" x2="620" y2="66" stroke="#1a3a1a" stroke-width="1"/>
+  <path d="M140,380 L140,160 Q140,130 170,120 L350,100 L530,120 Q560,130 560,160 L560,380 Z" fill="url(#joy)" stroke="#555" stroke-width="2"/>
+  <path d="M155,375 L155,165 Q155,140 178,132 L350,114 L522,132 Q545,140 545,165 L545,375" fill="none" stroke="#3a3a3a" stroke-width="1.5" stroke-dasharray="4 2"/>
+  <rect x="220" y="260" width="260" height="52" rx="4" fill="#163016" stroke="#2d8a2d" stroke-width="2" filter="url(#blur2)"/>
+  <rect x="220" y="260" width="260" height="52" rx="4" fill="#1e4a1e" opacity="0.5"/>
+  <line x1="230" y1="270" x2="470" y2="270" stroke="#2d8a2d" stroke-width="1.5" opacity="0.7"/>
+  <line x1="230" y1="278" x2="470" y2="278" stroke="#2d8a2d" stroke-width="1.5" opacity="0.7"/>
+  <line x1="230" y1="286" x2="470" y2="286" stroke="#2d8a2d" stroke-width="1.5" opacity="0.7"/>
+  <line x1="230" y1="294" x2="470" y2="294" stroke="#2d8a2d" stroke-width="1.5" opacity="0.7"/>
+  <line x1="230" y1="302" x2="470" y2="302" stroke="#2d8a2d" stroke-width="1.5" opacity="0.7"/>
+  <rect x="240" y="268" width="40" height="36" rx="2" fill="#1a1a2e" stroke="#c8e8c8" stroke-width="1"/>
+  <text x="260" y="290" text-anchor="middle" fill="#c8e8c8" font-family="monospace" font-size="7">NE555</text>
+  <circle cx="440" cy="286" r="16" fill="#2a1a0a" stroke="#c8860a" stroke-width="1.5"/>
+  <circle cx="440" cy="286" r="9" fill="#1a0a00"/>
+  <line x1="440" y1="277" x2="440" y2="286" stroke="#ffcc44" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="465" cy="280" r="20" fill="url(#glowR)" filter="url(#blur4)"/>
+  <circle cx="465" cy="280" r="5" fill="#cc2222"/>
+  <rect x="295" y="270" width="30" height="12" rx="3" fill="#1a2a3a" stroke="#4a7ab0" stroke-width="1"/>
+  <rect x="300" y="271" width="12" height="10" rx="2" fill="#4a7ab0"/>
+  <line x1="155" y1="286" x2="220" y2="286" stroke="#4dff4d" stroke-width="1" stroke-dasharray="3 2"/>
+  <text x="80" y="290" text-anchor="middle" fill="#4dff4d" font-family="monospace" font-size="10">AUTOFIRE PCB</text>
+  <text x="80" y="303" text-anchor="middle" fill="#6a8a6a" font-family="monospace" font-size="9">28 × 18 mm</text>
+  <rect x="335" y="80" width="30" height="130" rx="8" fill="#333" stroke="#555" stroke-width="1.5"/>
+  <ellipse cx="350" cy="82" rx="18" ry="10" fill="#444" stroke="#666" stroke-width="1"/>
+  <circle cx="490" cy="168" r="22" fill="#222" stroke="#555" stroke-width="2"/>
+  <circle cx="490" cy="164" r="14" fill="#cc2222" stroke="#ff4444" stroke-width="1.5"/>
+  <circle cx="490" cy="164" r="24" fill="url(#glowR)" filter="url(#blur4)" opacity="0.7"/>
+  <rect x="295" y="352" width="110" height="30" rx="3" fill="#111" stroke="#888" stroke-width="1.5"/>
+  <text x="350" y="372" text-anchor="middle" fill="#888" font-family="monospace" font-size="10">DE-9 CONNECTOR</text>
+  <circle cx="305" cy="362" r="3" fill="#c8860a"/>
+  <circle cx="316" cy="362" r="3" fill="#c8860a"/>
+  <circle cx="327" cy="362" r="3" fill="#c8860a"/>
+  <circle cx="338" cy="362" r="3" fill="#c8860a"/>
+  <circle cx="349" cy="362" r="3" fill="#c8860a"/>
+  <circle cx="360" cy="362" r="3" fill="#c8860a"/>
+  <circle cx="371" cy="362" r="3" fill="#c8860a"/>
+  <circle cx="382" cy="362" r="3" fill="#c8860a"/>
+  <circle cx="393" cy="362" r="3" fill="#c8860a"/>
+  <path d="M350,382 Q350,400 350,410" stroke="#555" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <text x="524" y="148" fill="#c8e8c8" font-family="monospace" font-size="9" font-weight="bold">FIRE BUTTON</text>
+  <text x="524" y="161" fill="#6a8a6a" font-family="monospace" font-size="8">Pin 6 → PCB input</text>
+  <text x="384" y="90" fill="#c8e8c8" font-family="monospace" font-size="9" font-weight="bold">JOYSTICK SHAFT</text>
+  <text x="384" y="103" fill="#6a8a6a" font-family="monospace" font-size="8">Passes through freely</text>
+  <text x="384" y="410" fill="#c8e8c8" font-family="monospace" font-size="9" font-weight="bold">TO ATARI / ST</text>
+  <text x="384" y="423" fill="#6a8a6a" font-family="monospace" font-size="8">DB9 cable</text>
+  <rect x="220" y="260" width="260" height="52" rx="4" fill="url(#glowG)" filter="url(#blur4)" opacity="0.4"/>
+</svg>

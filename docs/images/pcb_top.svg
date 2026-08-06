@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560.0 360.0" width="560.0" height="360.0">
+  <defs>
+    <radialGradient id="pad" cx="50%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#ffcc44"/>
+      <stop offset="100%" stop-color="#c8860a"/>
+    </radialGradient>
+    <radialGradient id="via" cx="50%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#ddaa33"/>
+      <stop offset="100%" stop-color="#aa7700"/>
+    </radialGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="115%" height="115%">
+      <feDropShadow dx="1" dy="1" stdDeviation="1.5" flood-color="#000" flood-opacity="0.5"/>
+    </filter>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10.0" cy="10.0" r="0.6" fill="#1e5a1e" opacity="0.5"/>
+    </pattern>
+  </defs>
+  <rect x="0" y="0" width="560.0" height="360.0" rx="10" fill="#1a4a1a"/>
+  <rect x="0" y="0" width="560.0" height="360.0" rx="10" fill="url(#dots)"/>
+  <rect x="0" y="0" width="560.0" height="360.0" rx="10" fill="none" stroke="#2d8a2d" stroke-width="2"/>
+  <line x1="40" y1="50.0" x2="530.0" y2="50.0" stroke="#c8860a" stroke-width="7" opacity="0.7"/>
+  <line x1="40" y1="304.0" x2="530.0" y2="304.0" stroke="#2a5a8a" stroke-width="7" opacity="0.7"/>
+  <path d="M80.0,154.60000000000002 L120.0,154.60000000000002 L120.0,185.39999999999998 L123.79999999999998,185.39999999999998" stroke="#2d8a2d" stroke-width="5" fill="none" opacity="0.8"/>
+  <path d="M225.39999999999998,185.39999999999998 L270.0,185.39999999999998 L324.0,180.0" stroke="#2d8a2d" stroke-width="5" fill="none" opacity="0.8"/>
+  <path d="M340.0,210.0 L160.0,200.0 L80.0,103.79999999999998" stroke="#2d8a2d" stroke-width="5" fill="none" opacity="0.8"/>
+  <path d="M340.0,210.0 L510.0,260.0" stroke="#2d8a2d" stroke-width="5" fill="none" opacity="0.8"/>
+  <path d="M510.0,240.0 L484.0,80.0 L516.0,80.0 L500.0,304.0" stroke="#2d8a2d" stroke-width="5" fill="none" opacity="0.8"/>
+  <path d="M406.0,160.0 L276.2,134.60000000000002" stroke="#2d8a2d" stroke-width="5" fill="none" opacity="0.8"/>
+  <path d="M150.0,53.999999999999986 L150.0,50.0" stroke="#2d8a2d" stroke-width="5" fill="none" opacity="0.8"/>
+  <path d="M170.0,70.0 L123.79999999999998,83.79999999999998" stroke="#2d8a2d" stroke-width="5" fill="none" opacity="0.8"/>
+  <line x1="276.2" y1="83.79999999999998" x2="276.2" y2="50.0" stroke="#c8860a" stroke-width="5" opacity="0.7"/>
+  <line x1="290.0" y1="110.0" x2="290.0" y2="50.0" stroke="#c8860a" stroke-width="5" opacity="0.7"/>
+  <line x1="500.0" y1="130.0" x2="500.0" y2="50.0" stroke="#c8860a" stroke-width="5" opacity="0.7"/>
+  <line x1="123.79999999999998" y1="236.20000000000002" x2="123.79999999999998" y2="304.0" stroke="#2a5a8a" stroke-width="5" opacity="0.7"/>
+  <line x1="340.0" y1="290.0" x2="340.0" y2="304.0" stroke="#2a5a8a" stroke-width="5" opacity="0.7"/>
+  <line x1="430.0" y1="110.0" x2="430.0" y2="304.0" stroke="#2a5a8a" stroke-width="5" opacity="0.7"/>
+  <circle cx="123.79999999999998" cy="236.20000000000002" r="6" fill="url(#pad)" filter="url(#shadow)"/>  <circle cx="123.79999999999998" cy="236.20000000000002" r="2.5" fill="#111"/>
+  <circle cx="276.2" cy="83.79999999999998" r="6" fill="url(#pad)" filter="url(#shadow)"/>  <circle cx="276.2" cy="83.79999999999998" r="2.5" fill="#111"/>
+  <circle cx="123.79999999999998" cy="185.39999999999998" r="6" fill="url(#pad)" filter="url(#shadow)"/>  <circle cx="123.79999999999998" cy="185.39999999999998" r="2.5" fill="#111"/>
+  <circle cx="276.2" cy="134.60000000000002" r="6" fill="url(#pad)" filter="url(#shadow)"/>  <circle cx="276.2" cy="134.60000000000002" r="2.5" fill="#111"/>
+  <circle cx="123.79999999999998" cy="134.60000000000002" r="6" fill="url(#pad)" filter="url(#shadow)"/>  <circle cx="123.79999999999998" cy="134.60000000000002" r="2.5" fill="#111"/>
+  <circle cx="276.2" cy="185.39999999999998" r="6" fill="url(#pad)" filter="url(#shadow)"/>  <circle cx="276.2" cy="185.39999999999998" r="2.5" fill="#111"/>
+  <circle cx="123.79999999999998" cy="83.80000000000003" r="6" fill="url(#pad)" filter="url(#shadow)"/>  <circle cx="123.79999999999998" cy="83.80000000000003" r="2.5" fill="#111"/>
+  <circle cx="276.2" cy="236.2" r="6" fill="url(#pad)" filter="url(#shadow)"/>  <circle cx="276.2" cy="236.2" r="2.5" fill="#111"/>
+  <rect x="110.0" y="60.0" width="180" height="200" rx="3" fill="#1a1a2e" stroke="#c8e8c8" stroke-width="1.5" filter="url(#shadow)"/>
+  <circle cx="130.0" cy="70.0" r="4" fill="#4dff4d" opacity="0.7"/>
+  <text x="200.0" y="160.0" text-anchor="middle" fill="#c8e8c8" font-family="monospace" font-size="9" font-weight="bold">NE555</text>
+  <text x="200.0" y="190.0" text-anchor="middle" fill="#888" font-family="monospace" font-size="7">U1</text>
+  <path d="M310.0,290.0 A30.0,30.0 0 0,1 370.0,290.0 L370.0,230.0 L310.0,230.0 Z" fill="#2a2a2a" stroke="#888" stroke-width="1"/>
+  <circle cx="314.6" cy="280.0" r="5" fill="url(#pad)" filter="url(#shadow)"/>  <circle cx="314.6" cy="280.0" r="2" fill="#111"/>
+  <circle cx="340.0" cy="220.0" r="5" fill="url(#pad)" filter="url(#shadow)"/>  <circle cx="340.0" cy="220.0" r="2" fill="#111"/>
+  <circle cx="365.4" cy="280.0" r="5" fill="url(#pad)" filter="url(#shadow)"/>  <circle cx="365.4" cy="280.0" r="2" fill="#111"/>
+  <text x="380.0" y="250.0" fill="#c8e8c8" font-family="monospace" font-size="7">Q1</text>
+  <rect x="100.0" y="238.0" width="80" height="24.0" rx="2" fill="#2a2a2a" stroke="#888" stroke-width="1"/>
+  <line x1="164.0" y1="238.0" x2="164.0" y2="262.0" stroke="#c8e8c8" stroke-width="2"/>
+  <circle cx="90.0" cy="250.0" r="5" fill="url(#pad)" filter="url(#shadow)"/>  <circle cx="90.0" cy="250.0" r="2" fill="#111"/>
+  <circle cx="190.0" cy="250.0" r="5" fill="url(#pad)" filter="url(#shadow)"/>  <circle cx="190.0" cy="250.0" r="2" fill="#111"/>
+  <text x="140.0" y="280.0" text-anchor="middle" fill="#c8e8c8" font-family="monospace" font-size="7">D1</text>
+  <rect x="260.0" y="58.00000000000001" width="60" height="24.0" rx="2" fill="#8B4513" stroke="#888" stroke-width="1"/>
+  <rect x="274.0" y="58.00000000000001" width="4" height="24.0" fill="#c0392b" opacity="0.9"/>
+  <circle cx="240.0" cy="70.0" r="5" fill="url(#pad)" filter="url(#shadow)"/>  <circle cx="240.0" cy="70.0" r="2" fill="#111"/>
+  <circle cx="340.0" cy="70.0" r="5" fill="url(#pad)" filter="url(#shadow)"/>  <circle cx="340.0" cy="70.0" r="2" fill="#111"/>
+  <rect x="310.0" y="168.0" width="60" height="24.0" rx="2" fill="#8B4513" stroke="#888" stroke-width="1"/>
+  <rect x="324.0" y="168.0" width="4" height="24.0" fill="#27ae60" opacity="0.9"/>
+  <circle cx="290.0" cy="180.0" r="5" fill="url(#pad)" filter="url(#shadow)"/>  <circle cx="290.0" cy="180.0" r="2" fill="#111"/>
+  <circle cx="390.0" cy="180.0" r="5" fill="url(#pad)" filter="url(#shadow)"/>  <circle cx="390.0" cy="180.0" r="2" fill="#111"/>
+  <rect x="470.0" y="68.0" width="60" height="24.0" rx="2" fill="#8B4513" stroke="#888" stroke-width="1"/>
+  <rect x="484.0" y="68.0" width="4" height="24.0" fill="#8e44ad" opacity="0.9"/>
+  <circle cx="450.0" cy="80.0" r="5" fill="url(#pad)" filter="url(#shadow)"/>  <circle cx="450.0" cy="80.0" r="2" fill="#111"/>
+  <circle cx="550.0" cy="80.0" r="5" fill="url(#pad)" filter="url(#shadow)"/>  <circle cx="550.0" cy="80.0" r="2" fill="#111"/>
+  <rect x="470.0" y="138.0" width="60" height="24.0" rx="2" fill="#8B4513" stroke="#888" stroke-width="1"/>
+  <rect x="484.0" y="138.0" width="4" height="24.0" fill="#2980b9" opacity="0.9"/>
+  <circle cx="450.0" cy="150.0" r="5" fill="url(#pad)" filter="url(#shadow)"/>  <circle cx="450.0" cy="150.0" r="2" fill="#111"/>
+  <circle cx="550.0" cy="150.0" r="5" fill="url(#pad)" filter="url(#shadow)"/>  <circle cx="550.0" cy="150.0" r="2" fill="#111"/>
+  <rect x="402.0" y="41.99999999999999" width="56.0" height="56.0" rx="3" fill="#2a4a7a" stroke="#4a7ab0" stroke-width="1.5"/>
+  <text x="430.0" y="70.0" text-anchor="middle" fill="#fff" font-family="monospace" font-size="7">10µ</text>
+  <text x="414.0" y="86.00000000000001" fill="#fff" font-family="monospace" font-size="8" font-weight="bold">+</text>
+  <circle cx="430.0" cy="90.0" r="5" fill="url(#pad)" filter="url(#shadow)"/>  <circle cx="430.0" cy="90.0" r="2" fill="#111"/>
+  <circle cx="430.0" cy="50.0" r="5" fill="url(#pad)" filter="url(#shadow)"/>  <circle cx="430.0" cy="50.0" r="2" fill="#111"/>
+  <rect x="270.0" y="113.99999999999999" width="40" height="32.0" rx="2" fill="#c8a040" stroke="#888" stroke-width="1"/>
+  <circle cx="270.0" cy="130.0" r="5" fill="url(#pad)" filter="url(#shadow)"/>  <circle cx="270.0" cy="130.0" r="2" fill="#111"/>
+  <circle cx="310.0" cy="130.0" r="5" fill="url(#pad)" filter="url(#shadow)"/>  <circle cx="310.0" cy="130.0" r="2" fill="#111"/>
+  <circle cx="510.0" cy="250.0" r="24.0" fill="#660000" stroke="#aa3333" stroke-width="1.5"/>
+  <circle cx="510.0" cy="250.0" r="14.0" fill="#cc2222" opacity="0.8"/>
+  <circle cx="502.0" cy="240.0" r="5.0" fill="#ff8888" opacity="0.6"/>
+  <circle cx="510.0" cy="260.0" r="5" fill="url(#pad)" filter="url(#shadow)"/>  <circle cx="510.0" cy="260.0" r="2" fill="#111"/>
+  <circle cx="510.0" cy="240.0" r="5" fill="url(#pad)" filter="url(#shadow)"/>  <circle cx="510.0" cy="240.0" r="2" fill="#111"/>
+  <text x="510.0" y="290.0" text-anchor="middle" fill="#c8e8c8" font-family="monospace" font-size="7">LED1</text>
+  <rect x="90.0" y="46.000000000000014" width="120" height="48.0" rx="3" fill="#1a2a3a" stroke="#4a7ab0" stroke-width="1.5"/>
+  <rect x="120.0" y="50.0" width="40" height="32.0" rx="2" fill="#4a7ab0"/>
+  <text x="150.0" y="20.0" text-anchor="middle" fill="#c8e8c8" font-family="monospace" font-size="7">SW1</text>
+  <circle cx="110.0" cy="70.0" r="5" fill="url(#pad)" filter="url(#shadow)"/>  <circle cx="110.0" cy="70.0" r="2" fill="#111"/>
+  <circle cx="150.0" cy="70.0" r="5" fill="url(#pad)" filter="url(#shadow)"/>  <circle cx="150.0" cy="70.0" r="2" fill="#111"/>
+  <circle cx="190.0" cy="70.0" r="5" fill="url(#pad)" filter="url(#shadow)"/>  <circle cx="190.0" cy="70.0" r="2" fill="#111"/>
+  <rect x="380.0" y="110.0" width="100" height="120" rx="3" fill="#2a1a0a" stroke="#c8860a" stroke-width="1.5"/>
+  <circle cx="430.0" cy="160.0" r="36.0" fill="#1a0a00" stroke="#c8860a" stroke-width="1.5"/>
+  <circle cx="430.0" cy="160.0" r="20.0" fill="#3a2a1a"/>
+  <line x1="430.0" y1="160.0" x2="430.0" y2="130.0" stroke="#ffcc44" stroke-width="3" stroke-linecap="round"/>
+  <text x="430.0" y="216.0" text-anchor="middle" fill="#c8e8c8" font-family="monospace" font-size="7">RV1</text>
+  <circle cx="390.0" cy="210.0" r="5" fill="url(#pad)" filter="url(#shadow)"/>  <circle cx="390.0" cy="210.0" r="2" fill="#111"/>
+  <circle cx="430.0" cy="210.0" r="5" fill="url(#pad)" filter="url(#shadow)"/>  <circle cx="430.0" cy="210.0" r="2" fill="#111"/>
+  <circle cx="470.0" cy="210.0" r="5" fill="url(#pad)" filter="url(#shadow)"/>  <circle cx="470.0" cy="210.0" r="2" fill="#111"/>
+  <rect x="22.0" y="70.0" width="56.0" height="220" rx="2" fill="#111" stroke="#888" stroke-width="1.5"/>
+  <circle cx="50.0" cy="281.6" r="7" fill="url(#pad)" filter="url(#shadow)"/>  <circle cx="50.0" cy="281.6" r="3" fill="#111"/>
+  <circle cx="50.0" cy="256.2" r="7" fill="url(#pad)" filter="url(#shadow)"/>  <circle cx="50.0" cy="256.2" r="3" fill="#111"/>
+  <circle cx="50.0" cy="230.79999999999998" r="7" fill="url(#pad)" filter="url(#shadow)"/>  <circle cx="50.0" cy="230.79999999999998" r="3" fill="#111"/>
+  <circle cx="50.0" cy="205.39999999999998" r="7" fill="url(#pad)" filter="url(#shadow)"/>  <circle cx="50.0" cy="205.39999999999998" r="3" fill="#111"/>
+  <circle cx="50.0" cy="180.0" r="7" fill="url(#pad)" filter="url(#shadow)"/>  <circle cx="50.0" cy="180.0" r="3" fill="#111"/>
+  <circle cx="50.0" cy="154.60000000000002" r="7" fill="url(#pad)" filter="url(#shadow)"/>  <circle cx="50.0" cy="154.60000000000002" r="3" fill="#111"/>
+  <circle cx="50.0" cy="129.20000000000002" r="7" fill="url(#pad)" filter="url(#shadow)"/>  <circle cx="50.0" cy="129.20000000000002" r="3" fill="#111"/>
+  <circle cx="50.0" cy="103.79999999999998" r="7" fill="url(#pad)" filter="url(#shadow)"/>  <circle cx="50.0" cy="103.79999999999998" r="3" fill="#111"/>
+  <circle cx="50.0" cy="78.4" r="7" fill="url(#pad)" filter="url(#shadow)"/>  <circle cx="50.0" cy="78.4" r="3" fill="#111"/>
+  <text x="90.0" y="80.0" fill="#c8e8c8" font-family="monospace" font-size="7">J1</text>
+  <circle cx="100.0" cy="180.0" r="6" fill="url(#via)"/>
+  <circle cx="100.0" cy="180.0" r="3" fill="#111"/>
+  <circle cx="200.0" cy="200.0" r="6" fill="url(#via)"/>
+  <circle cx="200.0" cy="200.0" r="3" fill="#111"/>
+  <circle cx="380.0" cy="40.0" r="6" fill="url(#via)"/>
+  <circle cx="380.0" cy="40.0" r="3" fill="#111"/>
+  <circle cx="40.0" cy="320.0" r="10" fill="#0e1e0e" stroke="#2a5a2a" stroke-width="2"/>
+  <circle cx="40.0" cy="320.0" r="5" fill="#111" stroke="#555" stroke-width="1"/>
+  <circle cx="520.0" cy="320.0" r="10" fill="#0e1e0e" stroke="#2a5a2a" stroke-width="2"/>
+  <circle cx="520.0" cy="320.0" r="5" fill="#111" stroke="#555" stroke-width="1"/>
+  <circle cx="40.0" cy="40.0" r="10" fill="#0e1e0e" stroke="#2a5a2a" stroke-width="2"/>
+  <circle cx="40.0" cy="40.0" r="5" fill="#111" stroke="#555" stroke-width="1"/>
+  <circle cx="520.0" cy="40.0" r="10" fill="#0e1e0e" stroke="#2a5a2a" stroke-width="2"/>
+  <circle cx="520.0" cy="40.0" r="5" fill="#111" stroke="#555" stroke-width="1"/>
+  <text x="280.0" y="356.0" text-anchor="middle" fill="#c8e8c8" font-family="monospace" font-size="8" opacity="0.6">ATARI AUTOFIRE v1.0 — 28×18mm</text>
+</svg>
